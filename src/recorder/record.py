@@ -10,6 +10,7 @@ import recorder.config as config
 from recorder.utils import set_locale
 
 logger = logging.getLogger(__name__)
+logger.setLevel(logging.INFO)
 
 RECORDINGS_BIN_FILENAME = "recordings.bin"
 

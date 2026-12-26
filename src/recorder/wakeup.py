@@ -11,6 +11,7 @@ from recorder.utils import cancel_awakening
 from recorder.utils import schedule_awakening
 
 logger = logging.getLogger(__name__)
+logger.setLevel(logging.INFO)
 
 AWAKENINGS_BIN_FILENAME = "awakenings.bin"
 

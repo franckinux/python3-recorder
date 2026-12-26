@@ -2,10 +2,8 @@ import argparse
 import asyncio
 from datetime import datetime
 from functools import partial
-import importlib
 import logging
 from pathlib import Path
-import sys
 
 from aiohttp import web
 from aiohttp_babel.locale import load_gettext_translations
@@ -32,6 +30,8 @@ from wtforms.validators import Optional
 import recorder.config as config
 from recorder.error import error_middleware
 from recorder.record import Recorder
+from recorder.logger import close as logger_close
+from recorder.logger import init as logger_init
 from recorder.utils import halt
 from recorder.utils import get_asyncio_event_loop
 from recorder.utils import _l
@@ -46,11 +46,7 @@ routes = web.RouteTableDef()
 record = None
 wakeup = None
 
-logger = logging.getLogger()
-handler = logging.StreamHandler(stream=sys.stdout)
-formatter = logging.Formatter("%(asctime)s %(module)s %(levelname)s %(message)s")
-handler.setFormatter(formatter)
-logger.addHandler(handler)
+logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 
 
@@ -67,32 +63,11 @@ def setup_i18n(path: Path, locale):
     set_locale_detector(partial_locale_detector)
 
 
-def _set_loggers_level(config_loggers: dict, module_path: list):
-    # set log level of modules logger
-    for lg_name, lg_config in config_loggers.items():
-        if isinstance(lg_config, dict):
-            module_path.append(lg_name)
-            _set_loggers_level(lg_config, module_path)
-        elif isinstance(lg_config, str):
-            this_module_path = '.'.join(module_path + [lg_name])
-            try:
-                importlib.import_module(this_module_path)
-            except ModuleNotFoundError:
-                logger.warning(f"module {this_module_path} not found")
-                continue
-
-            level = getattr(logging, lg_config)
-            if this_module_path in logging.Logger.manager.loggerDict.keys():
-                logging.getLogger(this_module_path).setLevel(level)
-        else:
-            raise Exception("incorrect type")
-
-
 async def init():
     global record
     global wakeup
 
-    _set_loggers_level(config.loggers, [])
+    logger_init(config.loggers)
 
     record = Recorder()
     wakeup = Awakenings()
@@ -106,6 +81,8 @@ async def close():
 
     await record.save()
     await wakeup.save()
+
+    logger_close()
 
 
 @aiohttp_jinja2.template("index.html")

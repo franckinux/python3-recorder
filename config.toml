@@ -8,9 +8,14 @@ language = "en"
 simulate = false
 port = 8080
 
-[logger]
-aiohttp = "WARNING"
+[[logger]]
+module = "aiohttp"
+level = "WARNING"
 
-[logger.recorder]
-record = "DEBUG"
-wakeup = "DEBUG"
+[[logger]]
+module = "recorder.record"
+level = "DEBUG"
+
+[[logger]]
+module = "recorder.wakeup"
+level = "DEBUG"
