@@ -1,6 +1,7 @@
 import asyncio
 import os
 from pathlib import Path
+import sys
 
 from aiohttp_babel import locale
 from aiohttp_babel.middlewares import _
@@ -8,6 +9,17 @@ from aiohttp_babel.middlewares import _thread_locals
 from babel.support import LazyProxy
 
 _language_code = None
+
+
+def get_asyncio_event_loop():
+    if sys.version_info < (3, 10):
+        loop = asyncio.get_event_loop()
+    else:
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            loop = asyncio.new_event_loop()
+    return loop
 
 
 def set_language(lang):

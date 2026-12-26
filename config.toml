@@ -1,7 +1,8 @@
 [general]
 dvb_adapter_number = 2
-channels_conf = "/home/franck/Documents/projets/multimedia/recorder/transmitters/channels-lescars.conf"
+channels_conf = "/home/franck/.config/recorder/channels-lescars.conf"
 max_duration = 18000
+data_directory = "/home/franck/.data/recorder"
 recording_directory = "/home/franck/Vidéos/_enregistrements"
 language = "en"
 simulate = false

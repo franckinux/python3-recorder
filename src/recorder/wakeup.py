@@ -16,7 +16,6 @@ AWAKENINGS_BIN_FILENAME = "awakenings.bin"
 
 
 class Awakenings:
-
     def __init__(self):
         self.awakenings = {}
         data_directory = Path(config.general.data_directory)

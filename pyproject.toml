@@ -13,7 +13,6 @@ dependencies = [
     "aiohttp_session_flash @ git+https://github.com/franckinux/aiohttp_session_flash.git@master",
     "aiosignal==1.4.0",
     "Babel==2.19.0",
-    "cryptography==51.0.1",
     "Jinja2==3.1.6",
     "pytz==2026.6",
     "speaklater==1.3",

@@ -32,10 +32,11 @@ from wtforms.validators import Optional
 import recorder.config as config
 from recorder.error import error_middleware
 from recorder.record import Recorder
+from recorder.utils import halt
+from recorder.utils import get_asyncio_event_loop
 from recorder.utils import _l
 from recorder.utils import remove_special_data
 from recorder.utils import set_language
-from recorder.utils import halt
 from recorder.wakeup import Awakenings
 
 DEFAULT_LANGUAGE = "fr"
@@ -335,7 +336,8 @@ def main():
     parser.add_argument("-c", "--config", default="config.toml")
     args = parser.parse_args()
 
-    loop = asyncio.get_event_loop()
+    loop = get_asyncio_event_loop()
+    asyncio.set_event_loop(loop)
     try:
         logger.info("server started")
         loop.run_until_complete(run(args.config))
